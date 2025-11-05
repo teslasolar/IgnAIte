@@ -1,0 +1,93 @@
+{
+  "tagProvider": "default",
+  "name": "KONOMI",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "BA",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Grid",
+          "tagType": "Folder",
+          "documentation": {
+            "description": "3D BlockArray grid structure. Each coordinate [x][y][z] is a separate tag path."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cubes",
+      "tagType": "Folder",
+      "documentation": {
+        "description": "9-node cube units. Each cube has ID and 9 vertices (NEU, NED, NWU, NWD, SEU, SED, SWU, SWD, CTR)."
+      },
+      "tags": []
+    },
+    {
+      "name": "eVGPU",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Ops",
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "value": 0,
+          "documentation": {
+            "description": "Counter for eVGPU operations executed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sys",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Status",
+          "valueSource": "memory",
+          "dataType": "String",
+          "value": "idle",
+          "documentation": {
+            "description": "Overall system status: idle, running, error"
+          }
+        },
+        {
+          "name": "Uptime",
+          "valueSource": "memory",
+          "dataType": "Int8",
+          "value": 0,
+          "documentation": {
+            "description": "System uptime in seconds, updated every 10s by timer"
+          }
+        },
+        {
+          "name": "LastUpdate",
+          "valueSource": "memory",
+          "dataType": "DateTime",
+          "documentation": {
+            "description": "Timestamp of last system update"
+          }
+        },
+        {
+          "name": "Health",
+          "valueSource": "memory",
+          "dataType": "String",
+          "value": "excellent",
+          "documentation": {
+            "description": "System health status with performance metrics"
+          }
+        },
+        {
+          "name": "HealthTest",
+          "valueSource": "memory",
+          "dataType": "Int8",
+          "value": 0,
+          "documentation": {
+            "description": "Test tag for health check performance measurement"
+          }
+        }
+      ]
+    }
+  ]
+}

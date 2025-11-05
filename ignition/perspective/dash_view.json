@@ -1,0 +1,260 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.cubeCount": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 800,
+      "width": 1200
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "props": {
+      "direction": "column",
+      "justify": "flex-start",
+      "alignItems": "stretch",
+      "style": {
+        "padding": "20px",
+        "backgroundColor": "#1e1e1e"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "props": {
+          "text": "KONOMI AI-on-SCADA Dashboard",
+          "style": {
+            "fontSize": "32px",
+            "fontWeight": "bold",
+            "color": "#00ff00",
+            "marginBottom": "20px",
+            "textAlign": "center"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "props": {
+          "direction": "row",
+          "justify": "space-between",
+          "alignItems": "stretch",
+          "style": {
+            "marginBottom": "20px",
+            "gap": "10px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "props": {
+              "text": {
+                "binding": {
+                  "type": "tag",
+                  "config": {
+                    "tagPath": "[default]KONOMI/Sys/Status"
+                  }
+                }
+              },
+              "style": {
+                "fontSize": "18px",
+                "padding": "10px",
+                "backgroundColor": "#2d2d2d",
+                "borderRadius": "5px",
+                "flex": "1"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "props": {
+              "text": {
+                "binding": {
+                  "type": "tag",
+                  "config": {
+                    "tagPath": "[default]KONOMI/Sys/Uptime",
+                    "valueFormat": "Uptime: {value}s"
+                  }
+                }
+              },
+              "style": {
+                "fontSize": "18px",
+                "padding": "10px",
+                "backgroundColor": "#2d2d2d",
+                "borderRadius": "5px",
+                "flex": "1"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "props": {
+              "text": {
+                "binding": {
+                  "type": "tag",
+                  "config": {
+                    "tagPath": "[default]KONOMI/Sys/Health"
+                  }
+                }
+              },
+              "style": {
+                "fontSize": "18px",
+                "padding": "10px",
+                "backgroundColor": "#2d2d2d",
+                "borderRadius": "5px",
+                "flex": "1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.table",
+        "version": 0,
+        "props": {
+          "data": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "[]"
+              }
+            }
+          },
+          "columns": [
+            {
+              "field": "cube_id",
+              "header": "Cube ID",
+              "width": 100
+            },
+            {
+              "field": "status",
+              "header": "Status",
+              "width": 150
+            },
+            {
+              "field": "processing",
+              "header": "Processing",
+              "width": 100
+            },
+            {
+              "field": "vertices",
+              "header": "Vertices",
+              "width": 100
+            }
+          ],
+          "style": {
+            "height": "300px",
+            "marginBottom": "20px",
+            "backgroundColor": "#2d2d2d"
+          }
+        }
+      },
+      {
+        "type": "ia.chart.timeseries",
+        "version": 0,
+        "props": {
+          "xAxis": {
+            "timeseries": true
+          },
+          "series": [
+            {
+              "name": "Operations",
+              "data": {
+                "binding": {
+                  "type": "tag",
+                  "config": {
+                    "tagPath": "[default]KONOMI/eVGPU/Ops",
+                    "historyEnabled": true
+                  }
+                }
+              }
+            }
+          ],
+          "style": {
+            "height": "250px",
+            "marginBottom": "20px"
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "props": {
+          "direction": "row",
+          "justify": "space-around",
+          "alignItems": "center",
+          "style": {
+            "gap": "10px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "props": {
+              "text": "Create Array (10x10x10)",
+              "style": {
+                "backgroundColor": "#0066cc",
+                "padding": "15px 30px",
+                "fontSize": "16px",
+                "borderRadius": "5px"
+              }
+            },
+            "events": {
+              "onClick": {
+                "script": "// Call API to create array\nimport requests\nurl = 'http://localhost:8088/main/system/webdev/api'\npayload = {'action': 'create', 'size': [10, 10, 10]}\nsystem.net.httpPost(url, payload)"
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "props": {
+              "text": "Create 100 Cubes",
+              "style": {
+                "backgroundColor": "#00cc66",
+                "padding": "15px 30px",
+                "fontSize": "16px",
+                "borderRadius": "5px"
+              }
+            },
+            "events": {
+              "onClick": {
+                "script": "// Call API to create cubes\nurl = 'http://localhost:8088/main/system/webdev/api'\npayload = {'action': 'create_cube', 'count': 100}\nsystem.net.httpPost(url, payload)"
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "props": {
+              "text": "Refresh Status",
+              "style": {
+                "backgroundColor": "#cc6600",
+                "padding": "15px 30px",
+                "fontSize": "16px",
+                "borderRadius": "5px"
+              }
+            },
+            "events": {
+              "onClick": {
+                "script": "// Refresh dashboard\nself.custom.lastUpdate = system.date.now()"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

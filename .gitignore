@@ -1,0 +1,44 @@
+# KONOMI .gitignore
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+
+# Ignition
+*.gwbk
+*.idb
+*.sqlite
+.ignition/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+/tmp/
+*.tmp
+test_results/
+
+# Environment
+.env
+.env.local
+
+# Backups
+*.bak
+*.backup
